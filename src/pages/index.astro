@@ -1,0 +1,320 @@
+---
+import Layout from '../layouts/Layout.astro';
+import partnersData from '../data/partneri.json';
+---
+
+<Layout title="RozaTex — Više od 20 godina tekstilnog zanata">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">100% Čist pamuk & Likra • Bez sintetike • EST. 2004</span>
+      <h1>VIŠE OD 20 GODINA TEKSTILNOG ZANATA</h1>
+      <p>Vrhunska domaća proizvodnja pamučnih majica, dukseva, trenerki i rolki vrhunskog kvaliteta sa tradicijom dugom dve decenije.</p>
+      <a href="/katalog" class="btn-primary">
+        ISTRAŽITE KOLEKCIJU
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- Asortiman sekcija -->
+  <section class="asortiman" id="asortiman">
+    <!-- SVG Tailor Ornaments in 4 corners -->
+    <div class="tailor-ornament ornament-tl" id="ornament-tl">
+      <svg viewBox="0 0 100 100" width="100" height="100">
+        <path d="M20,80 Q50,50 80,80 M50,50 L50,20 Q50,10 40,10 Q30,10 30,20 L30,50" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
+        <circle cx="40" cy="30" r="3" fill="#C4A2A6" />
+      </svg>
+    </div>
+    <div class="tailor-ornament ornament-tr" id="ornament-tr">
+      <svg viewBox="0 0 100 100" width="100" height="100">
+        <path d="M20,20 Q50,50 80,20 M50,50 L50,80 Q50,90 60,90 Q70,90 70,80 L70,50" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
+        <circle cx="60" cy="70" r="3" fill="#C4A2A6" />
+      </svg>
+    </div>
+    <div class="tailor-ornament ornament-bl" id="ornament-bl">
+      <svg viewBox="0 0 100 100" width="100" height="100">
+        <path d="M20,20 Q50,50 20,80 M50,50 L80,50 Q90,50 90,40 Q90,30 80,30 L50,30" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
+        <circle cx="70" cy="40" r="3" fill="#C4A2A6" />
+      </svg>
+    </div>
+    <div class="tailor-ornament ornament-br" id="ornament-br">
+      <svg viewBox="0 0 100 100" width="100" height="100">
+        <path d="M80,20 Q50,50 80,80 M50,50 L20,50 Q10,50 10,60 Q10,70 20,70 L50,70" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
+        <circle cx="30" cy="60" r="3" fill="#C4A2A6" />
+      </svg>
+    </div>
+
+    <div class="section-header">
+      <span class="section-subtitle">ASORTIMAN — FABRIČKI KVALITET</span>
+      <h2>Prirodni materijali, krojeni da traju</h2>
+    </div>
+
+    <div class="asortiman-editorial-grid">
+      <a href="/katalog?kategorija=odeca&potkategorija=majice" class="editorial-card card-pos-1">
+        <div class="editorial-img-wrap">
+          <img src="/images/proizvodi/majice_005.webp" alt="Majice RozaTex" loading="lazy" style="object-position: center top;" />
+        </div>
+        <div class="editorial-content">
+          <h3>MAJICE</h3>
+          <span class="editorial-weight">220g/m²</span>
+        </div>
+      </a>
+
+      <a href="/katalog?kategorija=odeca&potkategorija=duksevi" class="editorial-card card-pos-2">
+        <div class="editorial-img-wrap">
+          <img src="/images/proizvodi/duksevi_003.webp" alt="Duksevi RozaTex" loading="lazy" style="object-position: center top;" />
+        </div>
+        <div class="editorial-content">
+          <h3>DUKSEVI</h3>
+          <span class="editorial-weight">300g/m²</span>
+        </div>
+      </a>
+
+      <a href="/katalog?kategorija=sportska_oprema&potkategorija=trenerke" class="editorial-card card-pos-3">
+        <div class="editorial-img-wrap">
+          <img src="/images/proizvodi/trenerke_003.webp" alt="Trenerke RozaTex" loading="lazy" style="object-position: center top;" />
+        </div>
+        <div class="editorial-content">
+          <h3>TRENERKE</h3>
+          <span class="editorial-weight">400g/m²</span>
+        </div>
+      </a>
+
+      <a href="/katalog?kategorija=odeca&potkategorija=rolke" class="editorial-card card-pos-4">
+        <div class="editorial-img-wrap">
+          <img src="/images/proizvodi/rolke_003.webp" alt="Rolke RozaTex" loading="lazy" style="object-position: center top;" />
+        </div>
+        <div class="editorial-content">
+          <h3>ROLKE</h3>
+          <span class="editorial-weight">280g/m²</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Pokretna traka (Marquee) klijenata i partnera sa logotipima -->
+  <section class="partners-section">
+    <div class="marquee-container">
+      <div class="marquee-track">
+        {partnersData.concat(partnersData).map((partner) => (
+          <div class="marquee-item">
+            <img src={partner.image} alt={partner.name} loading="lazy" />
+            <span>{partner.name}</span>
+            <span class="marquee-dot">•</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Maloprodaja i Veleprodaja -->
+  <section class="program-section" id="b2b">
+    <div class="section-header">
+      <h2>Maloprodaja i Veleprodaja</h2>
+      <p>Fleksibilni uslovi saradnje za fizička lica, butike, sportske klubove, kompanije i školske ustanove.</p>
+    </div>
+
+    <div class="program-grid">
+      <div class="program-card">
+        <div class="program-img-grid">
+          <img src="/images/proizvodi/majice_019.webp" alt="Maloprodaja" loading="lazy" />
+          <img src="/images/proizvodi/trenerke_005.webp" alt="Maloprodaja" loading="lazy" />
+        </div>
+        <div class="program-content">
+          <h3>Maloprodajni program</h3>
+          <p>Kvalitetna odeća direktno iz naše proizvodnje za sve ljubitelje čistog pamuka i udobnosti.</p>
+          <ul class="program-list">
+            <li>100% čist pamuk bez sintetike</li>
+            <li>Dostupno odmah u standardnim veličinama</li>
+            <li>Direktna narudžbina putem sajta i kataloga</li>
+            <li>Brza dostava na kućnu adresu</li>
+          </ul>
+          <a href="/katalog" class="btn-primary" style="width:100%; justify-content:center;">Pregledajte katalog</a>
+        </div>
+      </div>
+
+      <div class="program-card">
+        <div class="program-img-grid">
+          <img src="/images/proizvodi/stampa_002.webp" alt="Veleprodaja" loading="lazy" />
+          <img src="/images/proizvodi/vez_002.webp" alt="Veleprodaja" loading="lazy" />
+        </div>
+        <div class="program-content">
+          <h3>Veleprodaja i saradnja sa firmama</h3>
+          <p>Kompletna tekstilna oprema za klubove, hotele, restorane i korporativne klijente.</p>
+          <ul class="program-list">
+            <li>Majice, radna odela, dresovi i trenerke za trening</li>
+            <li>Paradne trenerke za sportske klubove</li>
+            <li>Brendiranje kroz vrhunski kompjuterski vez i sito štampu</li>
+            <li>Specijalni uslovi za veće količine i partnere</li>
+          </ul>
+          <a href="tel:381646430463" class="btn-primary" style="width:100%; justify-content:center; background-color: var(--color-accent); color: #fff;">Pozovite veleprodaju</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vez i Štampa -->
+  <section class="craft-section" id="vez">
+    <div class="craft-grid">
+      <div class="craft-text">
+        <h2>Umetnost veza i preciznost štampe</h2>
+        <p>Posjedujemo sopstvene kapacitete za vrhunski kompjuterski vez i dugotrajnu sito štampu. Svaki logotip, grb kluba ili korporativni znak na vašoj odeći izrađen je sa maksimalnom preciznošću i otpornošću na pranje.</p>
+        <a href="/katalog" class="btn-primary">Naručite brendiranje</a>
+      </div>
+      <div class="craft-images">
+        <img src="/images/proizvodi/vez_003.webp" alt="Mašina za vez RozaTex" loading="lazy" />
+        <img src="/images/proizvodi/stampa_012.webp" alt="Vez na tekstilu RozaTex" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .asortiman {
+      position: relative;
+      overflow: hidden;
+      padding: 7rem 5%;
+      background-color: var(--color-bg);
+    }
+    .section-subtitle {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.75rem;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 4rem auto;
+    }
+    .section-header h2 {
+      font-size: clamp(2rem, 3.5vw, 3rem);
+    }
+    .asortiman-editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      align-items: start;
+    }
+    @media(max-width: 900px) {
+      .asortiman-editorial-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-pos-2, .card-pos-4 {
+        margin-top: 0 !important;
+      }
+    }
+    @media(max-width: 500px) {
+      .asortiman-editorial-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card-pos-2 {
+      margin-top: 48px;
+    }
+    .card-pos-4 {
+      margin-top: 48px;
+    }
+    .editorial-card {
+      background-color: #FCF9F8;
+      border: 1px solid #EAD8D9;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      text-decoration: none;
+      color: var(--color-text);
+    }
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(43, 35, 37, 0.08);
+      border-color: var(--color-accent);
+    }
+    .editorial-img-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: var(--color-card);
+      margin-bottom: 1rem;
+    }
+    .editorial-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.6s ease;
+    }
+    .editorial-card:hover .editorial-img-wrap img {
+      transform: scale(1.04);
+    }
+    .editorial-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 0.25rem;
+    }
+    .editorial-content h3 {
+      font-family: var(--font-sans);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .editorial-weight {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-weight: 500;
+    }
+
+    /* Tailor SVG Ornaments */
+    .tailor-ornament {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.65;
+    }
+    .ornament-tl { top: 24px; left: 24px; }
+    .ornament-tr { top: 24px; right: 24px; transform: scaleX(-1); }
+    .ornament-bl { bottom: 24px; left: 24px; transform: scaleY(-1); }
+    .ornament-br { bottom: 24px; right: 24px; transform: scale(-1); }
+
+    @media(max-width: 768px) {
+      .tailor-ornament { display: none; }
+    }
+  </style>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+
+        document.querySelectorAll('.ornament-path').forEach((path) => {
+          const length = (path as SVGPathElement).getTotalLength?.() || 200;
+          (path as HTMLElement).style.strokeDasharray = `${length}`;
+          (path as HTMLElement).style.strokeDashoffset = `${length}`;
+
+          gsap.to(path, {
+            strokeDashoffset: 0,
+            duration: 2,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: '.asortiman',
+              start: 'top 80%',
+              toggleActions: 'play none none none'
+            }
+          });
+        });
+      }
+    });
+  </script>
+</Layout>

@@ -1,0 +1,436 @@
+---
+import Layout from '../layouts/Layout.astro';
+import productsData from '../data/products.json';
+---
+
+<Layout title="RozaTex — Katalog proizvoda">
+  <div style="padding: 10rem 5% 4rem 5%; max-width: 1400px; margin: 0 auto;">
+    <div class="section-header" style="margin-bottom: 2.5rem;">
+      <h2>Katalog proizvoda</h2>
+      <p>Istražite našu bogatu ponudu tekstilnih proizvoda po kategorijama i potkategorijama. Kliknite na artikal za detaljan pregled.</p>
+    </div>
+
+    <!-- Dvostruki filteri -->
+    <div style="margin-bottom: 2.5rem; display: flex; flex-direction: column; gap: 1rem; align-items: center;">
+      <!-- Glavne kategorije -->
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;" id="main-filter-container">
+        <button class="filter-btn main-btn active" data-main="all">Sve</button>
+        <button class="filter-btn main-btn" data-main="odeca">Odeća</button>
+        <button class="filter-btn main-btn" data-main="sportska_oprema">Sportska oprema</button>
+        <button class="filter-btn main-btn" data-main="deciji_program">Dečiji program</button>
+        <button class="filter-btn main-btn" data-main="radni_program">Radni program</button>
+        <button class="filter-btn main-btn" data-main="ostalo">Ostalo</button>
+        <button class="filter-btn main-btn" data-main="usluge">Usluge</button>
+      </div>
+
+      <!-- Potkategorije (dinamičke) -->
+      <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;" id="sub-filter-container">
+        <button class="filter-btn sub-btn active" data-sub="all">Sve u kategoriji</button>
+      </div>
+    </div>
+
+    <!-- Mreža proizvoda -->
+    <div class="asortiman-grid" id="products-grid">
+      {productsData.map((item) => {
+        return (
+          <div 
+            class="asortiman-card product-card" 
+            data-main={item.mainCategory}
+            data-sub={item.category}
+            data-item={JSON.stringify(item)}
+          >
+            <div class="card-img-wrap qv-trigger" style="cursor: pointer;">
+              <img src={item.image} alt={item.title} loading="lazy" />
+              <span class="card-badge">{item.sku}</span>
+            </div>
+            <div class="card-content">
+              <div class="qv-trigger" style="cursor: pointer;">
+                <div style="font-size: 0.8rem; font-weight: 600; color: var(--color-accent); margin-bottom: 0.25rem;">Šifra: {item.sku}</div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+              <div style="display: flex; gap: 0.5rem; flex-direction: column; margin-top: 1rem;">
+                <button 
+                  class="btn-primary qv-trigger" 
+                  style="width: 100%; justify-content: center; padding: 0.6rem; font-size: 0.85rem; cursor: pointer; border: none; background-color: var(--color-bg-alt); color: var(--color-text); border: 1px solid var(--color-border);"
+                >
+                  Detaljnije
+                </button>
+                <button 
+                  class="btn-primary" 
+                  style="width: 100%; justify-content: center; padding: 0.75rem; font-size: 0.9rem; cursor: pointer; border: none;"
+                  onclick={`window.addToInquiry('[${item.sku}] ${item.title.replace(/'/g, "\\'")}')`}
+                >
+                  Dodaj u listu upita
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <!-- Paginacija / Prikaži još -->
+    <div style="text-align: center; margin-top: 4rem;" id="load-more-container">
+      <button class="btn-primary" id="load-more-btn" style="padding: 1rem 3rem; font-size: 1rem; cursor: pointer; border: none;">
+        Prikaži još proizvoda
+      </button>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="qv-overlay" id="qv-overlay">
+    <div class="qv-modal" id="qv-modal">
+      <button class="qv-close" id="qv-close">&times;</button>
+      <div class="qv-grid">
+        <div class="qv-img-wrap">
+          <img id="qv-img" src="" alt="" />
+        </div>
+        <div class="qv-details">
+          <div style="display: flex; gap: 0.5rem; align-items: center; margin-bottom: 0.5rem;">
+            <span class="card-badge" id="qv-sku" style="position:static;">RT-000</span>
+            <span style="font-size: 0.85rem; color: var(--color-text-muted);" id="qv-category">Kategorija</span>
+          </div>
+          <h2 id="qv-title" style="font-size: 2rem; margin-bottom: 1rem;">Naziv proizvoda</h2>
+          <p id="qv-desc" style="color: var(--color-text-muted); margin-bottom: 1.5rem; line-height: 1.6;">Opis proizvoda...</p>
+          
+          <div class="qv-specs">
+            <div class="qv-spec-row">
+              <strong>Materijal:</strong> <span id="qv-materijal">100% čist pamuk</span>
+            </div>
+            <div class="qv-spec-row">
+              <strong>Gramaža:</strong> <span id="qv-gramaza">220g/m²</span>
+            </div>
+            <div class="qv-spec-row">
+              <strong>Namena:</strong> <span>Maloprodaja / Veleprodaja (B2C & B2B)</span>
+            </div>
+            <div class="qv-spec-row">
+              <strong>Cena:</strong> <span style="color: var(--color-accent); font-weight: 700;">Na upit</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem;">
+            <button class="btn-primary" id="qv-add-btn" style="width: 100%; justify-content: center; padding: 0.9rem; cursor: pointer; border: none;">
+              Dodaj u listu upita
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    .filter-btn {
+      background-color: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      padding: 0.5rem 1.1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      color: var(--color-text);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background-color: var(--color-text);
+      color: var(--color-bg);
+      border-color: var(--color-text);
+    }
+
+    /* Quick View Modal Styles */
+    .qv-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(43, 35, 37, 0.5);
+      backdrop-filter: blur(6px);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      padding: 1rem;
+    }
+    .qv-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .qv-modal {
+      background-color: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 900px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 20px 50px rgba(43, 35, 37, 0.2);
+      transform: scale(0.95);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .qv-overlay.is-open .qv-modal {
+      transform: scale(1);
+    }
+    .qv-close {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      background: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-text);
+      z-index: 10;
+      transition: var(--transition);
+    }
+    .qv-close:hover {
+      background-color: var(--color-text);
+      color: var(--color-bg);
+    }
+    .qv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      padding: 3rem;
+    }
+    @media(max-width: 768px) {
+      .qv-grid {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+      }
+    }
+    .qv-img-wrap {
+      width: 100%;
+      height: 400px;
+      background-color: var(--color-card);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qv-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .qv-specs {
+      background-color: var(--color-bg-alt);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .qv-spec-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.95rem;
+    }
+  </style>
+
+  <script>
+    const subCategoriesMap = {
+      "odeca": [
+        {"key": "majice", "name": "Majice"},
+        {"key": "duksevi", "name": "Duksevi"},
+        {"key": "helanke", "name": "Helanke"},
+        {"key": "pidzame", "name": "Pidžame"},
+        {"key": "rolke", "name": "Rolke"}
+      ],
+      "sportska_oprema": [
+        {"key": "trenerke", "name": "Trenerke"},
+        {"key": "sortsevi", "name": "Šortsevi"},
+        {"key": "dresovi", "name": "Dresovi"},
+        {"key": "kacketi", "name": "Kačketi"}
+      ],
+      "deciji_program": [
+        {"key": "za_bebe", "name": "Za bebe"},
+        {"key": "za_decu", "name": "Za decu"}
+      ],
+      "radni_program": [
+        {"key": "radna_odela", "name": "Radna odela"},
+        {"key": "kecelje", "name": "Kecelje"}
+      ],
+      "ostalo": [
+        {"key": "peskiri", "name": "Peškiri"},
+        {"key": "torbe", "name": "Torbe"},
+        {"key": "prekrivaci", "name": "Prekrivači"},
+        {"key": "kape", "name": "Kape"},
+        {"key": "prsluci", "name": "Prsluci"}
+      ],
+      "usluge": [
+        {"key": "vez", "name": "Vez"},
+        {"key": "stampa", "name": "Štampa"}
+      ]
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const mainButtons = document.querySelectorAll('.main-btn');
+      const subContainer = document.getElementById('sub-filter-container');
+      const cards = document.querySelectorAll('.product-card');
+      const loadMoreBtn = document.getElementById('load-more-btn');
+
+      let currentMain = 'all';
+      let currentSub = 'all';
+      let pageSize = 24;
+      let visibleCount = 24;
+
+      function renderSubButtons(mainKey) {
+        if (!subContainer) return;
+        if (mainKey === 'all' || !subCategoriesMap[mainKey]) {
+          subContainer.innerHTML = '<button class="filter-btn sub-btn active" data-sub="all">Sve u kategoriji</button>';
+          return;
+        }
+
+        let html = '<button class="filter-btn sub-btn active" data-sub="all">Sve u kategoriji</button>';
+        subCategoriesMap[mainKey].forEach(sub => {
+          html += `<button class="filter-btn sub-btn" data-sub="${sub.key}">${sub.name}</button>`;
+        });
+        subContainer.innerHTML = html;
+
+        // Re-attach sub listeners
+        subContainer.querySelectorAll('.sub-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            subContainer.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentSub = btn.getAttribute('data-sub');
+            visibleCount = pageSize;
+            applyFilters();
+          });
+        });
+      }
+
+      function applyFilters() {
+        let matched = 0;
+        cards.forEach(card => {
+          const m = card.getAttribute('data-main');
+          const s = card.getAttribute('data-sub');
+
+          const matchMain = (currentMain === 'all' || m === currentMain);
+          const matchSub = (currentSub === 'all' || s === currentSub);
+
+          if (matchMain && matchSub) {
+            matched++;
+            if (matched <= visibleCount) {
+              (card as HTMLElement).style.display = 'flex';
+            } else {
+              (card as HTMLElement).style.display = 'none';
+            }
+          } else {
+            (card as HTMLElement).style.display = 'none';
+          }
+        });
+
+        if (loadMoreBtn) {
+          if (matched > visibleCount) {
+            loadMoreBtn.style.display = 'inline-block';
+          } else {
+            loadMoreBtn.style.display = 'none';
+          }
+        }
+      }
+
+      mainButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          mainButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentMain = btn.getAttribute('data-main');
+          currentSub = 'all';
+          visibleCount = pageSize;
+          renderSubButtons(currentMain);
+          applyFilters();
+        });
+      });
+
+      if (loadMoreBtn) {
+        loadMoreBtn.addEventListener('click', () => {
+          visibleCount += pageSize;
+          applyFilters();
+        });
+      }
+
+      // Initial filter
+      applyFilters();
+
+      // Quick View Event Delegation
+      const grid = document.getElementById('products-grid');
+      const overlay = document.getElementById('qv-overlay');
+      const closeBtn = document.getElementById('qv-close');
+      const imgEl = document.getElementById('qv-img') as HTMLImageElement;
+      const skuEl = document.getElementById('qv-sku');
+      const catEl = document.getElementById('qv-category');
+      const titleEl = document.getElementById('qv-title');
+      const descEl = document.getElementById('qv-desc');
+      const materijalEl = document.getElementById('qv-materijal');
+      const gramazaEl = document.getElementById('qv-gramaza');
+      const addBtn = document.getElementById('qv-add-btn');
+
+      let currentItemTitle = '';
+      let currentItemSku = '';
+
+      if (grid) {
+        grid.addEventListener('click', (e) => {
+          const trigger = (e.target as HTMLElement).closest('.qv-trigger');
+          if (!trigger) return;
+          
+          const card = (e.target as HTMLElement).closest('.product-card');
+          if (!card) return;
+
+          const itemJson = card.getAttribute('data-item');
+          if (!itemJson) return;
+
+          try {
+            const item = JSON.parse(itemJson);
+            currentItemTitle = item.title;
+            currentItemSku = item.sku;
+            if (imgEl) imgEl.src = item.image;
+            if (skuEl) skuEl.textContent = item.sku;
+            if (catEl) catEl.textContent = `${item.mainCategoryName} / ${item.categoryName}`;
+            if (titleEl) titleEl.textContent = item.title;
+            if (descEl) descEl.textContent = item.description;
+            if (materijalEl) materijalEl.textContent = item.materijal || '100% čist pamuk';
+            if (gramazaEl) gramazaEl.textContent = item.gramaza || '300g/m²';
+
+            if (overlay) overlay.classList.add('is-open');
+          } catch(err) {
+            console.error('Greška pri parsiranju artikla', err);
+          }
+        });
+      }
+
+      function closeQuickView() {
+        if (overlay) overlay.classList.remove('is-open');
+      }
+
+      if (closeBtn) closeBtn.addEventListener('click', closeQuickView);
+      if (overlay) overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeQuickView();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeQuickView();
+      });
+
+      if (addBtn) {
+        addBtn.addEventListener('click', () => {
+          if (currentItemTitle && currentItemSku) {
+            window.addToInquiry(`[${currentItemSku}] ${currentItemTitle}`);
+            closeQuickView();
+          }
+        });
+      }
+    });
+  </script>
+</Layout>

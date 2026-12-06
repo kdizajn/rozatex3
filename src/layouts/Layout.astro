@@ -1,0 +1,315 @@
+---
+// Main Layout component for RozaTex
+interface Props {
+  title?: string;
+}
+
+const { title = "RozaTex — Više od 20 godina tekstilnog zanata" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/webp" href="/images/logo-rozatex.webp" />
+    <title>{title}</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap&subset=latin,latin-ext" />
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <a href="/" class="logo-container">
+        <img src="/images/logo-rozatex.webp" alt="RozaTex Monogram R" />
+        <span class="logo-text">ROZATEX</span>
+      </a>
+
+      <nav>
+        <ul>
+          <li><a href="/">Početna</a></li>
+          <li><a href="/katalog">Katalog</a></li>
+          <li><a href="/galerija">Galerija</a></li>
+          <li><a href="/#asortiman">Asortiman</a></li>
+          <li><a href="/#b2b">Veleprodaja</a></li>
+          <li><a href="/#vez">Vez i Štampa</a></li>
+          <li><a href="/#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="inquiry-btn" id="open-inquiry">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+          <span id="inquiry-count">0</span> Upit
+        </button>
+        <button class="mobile-menu-toggle" id="mobile-toggle">☰</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer id="kontakt">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.5rem;">
+            <img src="/images/logo-rozatex.webp" alt="RozaTex logo" class="footer-logo" />
+            <h3 style="margin-bottom: 0;">ROZATEX</h3>
+          </div>
+          <p>Aleksandra Travica PR Proizvodnja tekstilnih proizvoda Rozatex Ruma. Više od 20 godina posvećenosti vrhunskom tekstilnom zanatu.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Brzi linkovi</h3>
+          <ul>
+            <li><a href="/">Početna strana</a></li>
+            <li><a href="/katalog">Kompletan katalog</a></li>
+            <li><a href="/galerija">Galerija radova</a></li>
+            <li><a href="/#asortiman">Asortiman (Majice, Duksevi...)</a></li>
+            <li><a href="/#b2b">Veleprodaja i saradnja sa firmama</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Kontakt i naručivanje</h3>
+          <ul>
+            <li>Telefon: <a href="tel:381646430463">064 643 0463</a></li>
+            <li>Email: <a href="mailto:m43info@gmail.com">m43info@gmail.com</a></li>
+            <li>Viber / WhatsApp: <a href="viber://chat?number=381646430463">064 643 0463</a></li>
+            <li>Instagram: <a href="https://instagram.com/roza.tex" target="_blank">@roza.tex</a></li>
+            <li>Facebook: <a href="https://facebook.com/rozatex.ruma" target="_blank">rozatex.ruma</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Pravne informacije</h3>
+          <p>EST. 2004 • 100% Čist pamuk i likra • Bez sintetike</p>
+          <p style="margin-top: 1rem; font-size: 0.85rem; opacity: 0.6;">Sva prava zadržana © RozaTex Ruma</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>RozaTex — Vrhunski tekstilni proizvodi krojeni da traju.</p>
+        <p>Radno vreme: Ponedeljak - Subota 08:00 - 16:00</p>
+      </div>
+    </footer>
+
+    <!-- Inquiry Drawer / Modal -->
+    <div class="overlay" id="overlay"></div>
+    <div class="inquiry-modal" id="inquiry-modal">
+      <div class="modal-header">
+        <h3>Lista za upit (Korpa)</h3>
+        <button class="modal-close" id="close-inquiry">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 1.5rem; color: var(--color-text-muted); font-size: 0.9rem;">Izaberite artikle iz kataloga ili dodajte u upit, unesite kontakt podatke i pošaljite upit direktno putem Viber-a, WhatsApp-a ili Email-a.</p>
+        
+        <div class="customer-form" style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+          <input type="text" id="cust-name" placeholder="Vaše ime i prezime *" required style="padding: 0.75rem 1rem; border: 1px solid var(--color-border); border-radius: 8px; font-family: var(--font-sans); background: #fff; font-size: 0.95rem;" />
+          <input type="tel" id="cust-phone" placeholder="Broj telefona (npr. 064...) *" required style="padding: 0.75rem 1rem; border: 1px solid var(--color-border); border-radius: 8px; font-family: var(--font-sans); background: #fff; font-size: 0.95rem;" />
+          <textarea id="cust-note" rows="2" placeholder="Veličine, boje, količina ili posebna napomena..." style="padding: 0.75rem 1rem; border: 1px solid var(--color-border); border-radius: 8px; font-family: var(--font-sans); background: #fff; font-size: 0.95rem; resize: vertical;"></textarea>
+        </div>
+
+        <div class="inquiry-items-list" id="inquiry-list-container">
+          <p style="color: var(--color-text-muted); text-align: center; padding: 2rem 0;">Vaša lista upita je trenutno prazna.</p>
+        </div>
+      </div>
+      <div class="modal-footer" style="display: flex; flex-direction: column; gap: 0.75rem;">
+        <div style="display: flex; gap: 0.5rem; width: 100%;">
+          <button class="btn-viber" id="send-viber" style="flex:1;">Viber</button>
+          <button class="btn-whatsapp" id="send-whatsapp" style="flex:1;">WhatsApp</button>
+        </div>
+        <button class="btn-email" id="send-email" style="width: 100%;">Pošalji na Email</button>
+      </div>
+    </div>
+
+    <style>
+      .btn-whatsapp {
+        background-color: #25D366;
+        color: #fff;
+        padding: 0.8rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border: none;
+        cursor: pointer;
+        text-align: center;
+        transition: var(--transition);
+      }
+      .btn-whatsapp:hover {
+        background-color: #20ba5a;
+      }
+    </style>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      // Global inquiry state management
+      window.getInquiryItems = function() {
+        try {
+          return JSON.parse(localStorage.getItem('rozatex_inquiry') || '[]');
+        } catch(e) {
+          return [];
+        }
+      };
+
+      window.saveInquiryItems = function(items) {
+        localStorage.setItem('rozatex_inquiry', JSON.stringify(items));
+        updateInquiryUI();
+      };
+
+      window.addToInquiry = function(title) {
+        let items = window.getInquiryItems();
+        if (!items.includes(title)) {
+          items.push(title);
+          window.saveInquiryItems(items);
+          alert('Artikal je dodat u listu upita!');
+        } else {
+          alert('Artikal je već u vašoj listi upita.');
+        }
+      };
+
+      function updateInquiryUI() {
+        const items = window.getInquiryItems();
+        const countEl = document.getElementById('inquiry-count');
+        if (countEl) countEl.textContent = items.length;
+
+        const container = document.getElementById('inquiry-list-container');
+        if (container) {
+          if (items.length === 0) {
+            container.innerHTML = '<p style="color: var(--color-text-muted); text-align: center; padding: 2rem 0;">Vaša lista upita je trenutno prazna.</p>';
+          } else {
+            container.innerHTML = items.map((item, idx) => `
+              <div class="inquiry-item-row" style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid var(--color-border); font-size: 0.9rem;">
+                <span>${idx + 1}. ${item}</span>
+                <button onclick="window.removeInquiryItem('${item.replace(/'/g, "\\'")}')" style="background:none;border:none;color:var(--color-accent);cursor:pointer;font-weight:600;">Ukloni</button>
+              </div>
+            `).join('');
+          }
+        }
+      }
+
+      window.removeInquiryItem = function(title) {
+        let items = window.getInquiryItems();
+        items = items.filter(i => i !== title);
+        window.saveInquiryItems(items);
+      };
+
+      function getCustomerData() {
+        const nameInput = document.getElementById('cust-name') as HTMLInputElement;
+        const phoneInput = document.getElementById('cust-phone') as HTMLInputElement;
+        const noteInput = document.getElementById('cust-note') as HTMLTextAreaElement;
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const phone = phoneInput ? phoneInput.value.trim() : '';
+        const note = noteInput ? noteInput.value.trim() : '';
+
+        if (name) localStorage.setItem('rozatex_cust_name', name);
+        if (phone) localStorage.setItem('rozatex_cust_phone', phone);
+
+        return { name, phone, note };
+      }
+
+      function validateAndBuildMessage() {
+        const { name, phone, note } = getCustomerData();
+        if (!name) {
+          alert('Molimo unesite Vaše ime i prezime.');
+          document.getElementById('cust-name')?.focus();
+          return null;
+        }
+        if (!phone) {
+          alert('Molimo unesite Vaš broj telefona.');
+          document.getElementById('cust-phone')?.focus();
+          return null;
+        }
+
+        const items = window.getInquiryItems();
+        let msg = `Poštovani,\n\nZanima me ponuda za sledeće artikle iz RozaTex kataloga:\n`;
+        if (items.length > 0) {
+          items.forEach(item => {
+            msg += `• ${item}\n`;
+          });
+        } else {
+          msg += `• Opšti upit / katalog\n`;
+        }
+
+        msg += `\nKupac: ${name}\nTelefon: ${phone}`;
+        if (note) {
+          msg += `\nNapomena: ${note}`;
+        }
+        msg += `\n\nS poštovanjem.`;
+
+        return msg;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        updateInquiryUI();
+
+        // Restore saved customer data
+        const savedName = localStorage.getItem('rozatex_cust_name');
+        const savedPhone = localStorage.getItem('rozatex_cust_phone');
+        if (savedName) {
+          const nameInput = document.getElementById('cust-name') as HTMLInputElement;
+          if (nameInput) nameInput.value = savedName;
+        }
+        if (savedPhone) {
+          const phoneInput = document.getElementById('cust-phone') as HTMLInputElement;
+          if (phoneInput) phoneInput.value = savedPhone;
+        }
+
+        const modal = document.getElementById('inquiry-modal');
+        const overlay = document.getElementById('overlay');
+        const openBtn = document.getElementById('open-inquiry');
+        const closeBtn = document.getElementById('close-inquiry');
+
+        if (openBtn) openBtn.addEventListener('click', () => {
+          modal.classList.add('open');
+          overlay.classList.add('open');
+        });
+
+        if (closeBtn) closeBtn.addEventListener('click', () => {
+          modal.classList.remove('open');
+          overlay.classList.remove('open');
+        });
+
+        if (overlay) overlay.addEventListener('click', () => {
+          modal.classList.remove('open');
+          overlay.classList.remove('open');
+        });
+
+        document.getElementById('send-viber')?.addEventListener('click', () => {
+          const msg = validateAndBuildMessage();
+          if (!msg) return;
+          const text = encodeURIComponent(msg);
+          window.open('viber://chat?number=381646430463&text=' + text, '_blank');
+        });
+
+        document.getElementById('send-whatsapp')?.addEventListener('click', () => {
+          const msg = validateAndBuildMessage();
+          if (!msg) return;
+          const text = encodeURIComponent(msg);
+          window.open('https://wa.me/381646430463?text=' + text, '_blank');
+        });
+
+        document.getElementById('send-email')?.addEventListener('click', () => {
+          const msg = validateAndBuildMessage();
+          if (!msg) return;
+          const subject = encodeURIComponent('Upit za proizvode — RozaTex Katalog');
+          const body = encodeURIComponent(msg);
+          window.location.href = `mailto:m43info@gmail.com?subject=${subject}&body=${body}`;
+        });
+
+        // GSAP Animations
+        if (typeof gsap !== 'undefined') {
+          gsap.from('.hero-content > *', {
+            opacity: 0,
+            y: 30,
+            duration: 1,
+            stagger: 0.2,
+            ease: 'power3.out'
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
