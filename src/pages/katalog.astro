@@ -102,7 +102,7 @@ import productsData from '../data/products.json';
               <strong>Gramaža:</strong> <span id="qv-gramaza">220g/m²</span>
             </div>
             <div class="qv-spec-row">
-              <strong>Namena:</strong> <span>Maloprodaja / Veleprodaja (B2C & B2B)</span>
+              <strong>Namena:</strong> <span>Maloprodaja / Veleprodaja</span>
             </div>
             <div class="qv-spec-row">
               <strong>Cena:</strong> <span style="color: var(--color-accent); font-weight: 700;">Na upit</span>
@@ -123,18 +123,31 @@ import productsData from '../data/products.json';
     .filter-btn {
       background-color: var(--color-bg-alt);
       border: 1px solid var(--color-border);
-      padding: 0.5rem 1.1rem;
+      padding: 0.6rem 1.3rem;
       border-radius: 50px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       transition: var(--transition);
       color: var(--color-text);
+      box-shadow: 0 2px 5px rgba(43, 35, 37, 0.03);
     }
     .filter-btn:hover, .filter-btn.active {
       background-color: var(--color-text);
       color: var(--color-bg);
       border-color: var(--color-text);
+      transform: translateY(-1px);
+    }
+    .sub-btn {
+      background-color: #F7EAE9;
+      border-color: #E8D5D4;
+      font-size: 0.85rem;
+      padding: 0.5rem 1.1rem;
+    }
+    .sub-btn:hover, .sub-btn.active {
+      background-color: var(--color-accent);
+      color: #fff;
+      border-color: var(--color-accent);
     }
 
     /* Quick View Modal Styles */
@@ -240,7 +253,7 @@ import productsData from '../data/products.json';
     }
   </style>
 
-  <script>
+  <script is:inline>
     const subCategoriesMap = {
       "odeca": [
         {"key": "majice", "name": "Majice"},
@@ -287,26 +300,26 @@ import productsData from '../data/products.json';
       let pageSize = 24;
       let visibleCount = 24;
 
-      function renderSubButtons(mainKey) {
+      function renderSubButtons(mainKey, activeSub = 'all') {
         if (!subContainer) return;
         if (mainKey === 'all' || !subCategoriesMap[mainKey]) {
           subContainer.innerHTML = '<button class="filter-btn sub-btn active" data-sub="all">Sve u kategoriji</button>';
           return;
         }
 
-        let html = '<button class="filter-btn sub-btn active" data-sub="all">Sve u kategoriji</button>';
+        let html = `<button class="filter-btn sub-btn ${activeSub === 'all' ? 'active' : ''}" data-sub="all">Sve u kategoriji</button>`;
         subCategoriesMap[mainKey].forEach(sub => {
-          html += `<button class="filter-btn sub-btn" data-sub="${sub.key}">${sub.name}</button>`;
+          html += `<button class="filter-btn sub-btn ${activeSub === sub.key ? 'active' : ''}" data-sub="${sub.key}">${sub.name}</button>`;
         });
         subContainer.innerHTML = html;
 
-        // Re-attach sub listeners
         subContainer.querySelectorAll('.sub-btn').forEach(btn => {
           btn.addEventListener('click', () => {
             subContainer.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             currentSub = btn.getAttribute('data-sub');
             visibleCount = pageSize;
+            updateURL();
             applyFilters();
           });
         });
@@ -324,12 +337,12 @@ import productsData from '../data/products.json';
           if (matchMain && matchSub) {
             matched++;
             if (matched <= visibleCount) {
-              (card as HTMLElement).style.display = 'flex';
+              card.style.display = 'flex';
             } else {
-              (card as HTMLElement).style.display = 'none';
+              card.style.display = 'none';
             }
           } else {
-            (card as HTMLElement).style.display = 'none';
+            card.style.display = 'none';
           }
         });
 
@@ -342,6 +355,32 @@ import productsData from '../data/products.json';
         }
       }
 
+      function updateURL() {
+        const params = new URLSearchParams();
+        if (currentMain !== 'all') params.set('kategorija', currentMain);
+        if (currentSub !== 'all') params.set('potkategorija', currentSub);
+        const newQuery = params.toString() ? '?' + params.toString() : window.location.pathname;
+        history.replaceState(null, '', newQuery);
+      }
+
+      // Read URL params on load
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramCat = urlParams.get('kategorija') || urlParams.get('category');
+      const paramSub = urlParams.get('potkategorija') || urlParams.get('subcategory');
+
+      if (paramCat) {
+        currentMain = paramCat;
+        mainButtons.forEach(b => {
+          if (b.getAttribute('data-main') === currentMain) {
+            b.classList.add('active');
+          } else {
+            b.classList.remove('active');
+          }
+        });
+        renderSubButtons(currentMain, paramSub || 'all');
+        if (paramSub) currentSub = paramSub;
+      }
+
       mainButtons.forEach(btn => {
         btn.addEventListener('click', () => {
           mainButtons.forEach(b => b.classList.remove('active'));
@@ -349,7 +388,8 @@ import productsData from '../data/products.json';
           currentMain = btn.getAttribute('data-main');
           currentSub = 'all';
           visibleCount = pageSize;
-          renderSubButtons(currentMain);
+          renderSubButtons(currentMain, 'all');
+          updateURL();
           applyFilters();
         });
       });
@@ -361,14 +401,13 @@ import productsData from '../data/products.json';
         });
       }
 
-      // Initial filter
       applyFilters();
 
       // Quick View Event Delegation
       const grid = document.getElementById('products-grid');
       const overlay = document.getElementById('qv-overlay');
       const closeBtn = document.getElementById('qv-close');
-      const imgEl = document.getElementById('qv-img') as HTMLImageElement;
+      const imgEl = document.getElementById('qv-img');
       const skuEl = document.getElementById('qv-sku');
       const catEl = document.getElementById('qv-category');
       const titleEl = document.getElementById('qv-title');
@@ -382,10 +421,10 @@ import productsData from '../data/products.json';
 
       if (grid) {
         grid.addEventListener('click', (e) => {
-          const trigger = (e.target as HTMLElement).closest('.qv-trigger');
+          const trigger = e.target.closest('.qv-trigger');
           if (!trigger) return;
           
-          const card = (e.target as HTMLElement).closest('.product-card');
+          const card = e.target.closest('.product-card');
           if (!card) return;
 
           const itemJson = card.getAttribute('data-item');
