@@ -18,32 +18,10 @@ import partnersData from '../data/partneri.json';
   </section>
 
   <!-- Asortiman sekcija -->
-  <section class="asortiman" id="asortiman">
-    <!-- SVG Tailor Ornaments in 4 corners -->
-    <div class="tailor-ornament ornament-tl" id="ornament-tl">
-      <svg viewBox="0 0 100 100" width="100" height="100">
-        <path d="M20,80 Q50,50 80,80 M50,50 L50,20 Q50,10 40,10 Q30,10 30,20 L30,50" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
-        <circle cx="40" cy="30" r="3" fill="#C4A2A6" />
-      </svg>
-    </div>
-    <div class="tailor-ornament ornament-tr" id="ornament-tr">
-      <svg viewBox="0 0 100 100" width="100" height="100">
-        <path d="M20,20 Q50,50 80,20 M50,50 L50,80 Q50,90 60,90 Q70,90 70,80 L70,50" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
-        <circle cx="60" cy="70" r="3" fill="#C4A2A6" />
-      </svg>
-    </div>
-    <div class="tailor-ornament ornament-bl" id="ornament-bl">
-      <svg viewBox="0 0 100 100" width="100" height="100">
-        <path d="M20,20 Q50,50 20,80 M50,50 L80,50 Q90,50 90,40 Q90,30 80,30 L50,30" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
-        <circle cx="70" cy="40" r="3" fill="#C4A2A6" />
-      </svg>
-    </div>
-    <div class="tailor-ornament ornament-br" id="ornament-br">
-      <svg viewBox="0 0 100 100" width="100" height="100">
-        <path d="M80,20 Q50,50 80,80 M50,50 L20,50 Q10,50 10,60 Q10,70 20,70 L50,70" stroke="#C4A2A6" stroke-width="1.3" fill="none" stroke-dasharray="200" stroke-dashoffset="200" class="ornament-path" />
-        <circle cx="30" cy="60" r="3" fill="#C4A2A6" />
-      </svg>
-    </div>
+  <section class="asortiman" id="asortiman" style="position: relative;">
+    <!-- Dekorativni ornamenti uglova -->
+    <div class="tailor-bg-ornament" style="top: 20px; left: 20px; background-image: url('/images/ornamenti/igla.webp');"></div>
+    <div class="tailor-bg-ornament" style="top: 20px; right: 20px; background-image: url('/images/ornamenti/konac.webp');"></div>
 
     <div class="section-header">
       <span class="section-subtitle">ASORTIMAN — FABRIČKI KVALITET</span>
@@ -109,7 +87,11 @@ import partnersData from '../data/partneri.json';
   </section>
 
   <!-- Maloprodaja i Veleprodaja -->
-  <section class="program-section" id="b2b">
+  <section class="program-section" id="b2b" style="position: relative;">
+    <div class="tailor-bg-ornament" style="bottom: 20px; right: 20px; background-image: url('/images/ornamenti/konac.webp');"></div>
+    <svg class="thread-line" viewBox="0 0 120 800" preserveAspectRatio="none">
+      <path d="M10,0 Q60,150 10,300 Q80,450 20,600 Q90,720 10,800" stroke="#C4A2A6" stroke-width="1.8" fill="none" stroke-dasharray="1200" stroke-dashoffset="1200" class="thread-path" />
+    </svg>
     <div class="section-header">
       <h2>Maloprodaja i Veleprodaja</h2>
       <p>Fleksibilni uslovi saradnje za fizička lica, butike, sportske klubove, kompanije i školske ustanove.</p>
@@ -155,10 +137,11 @@ import partnersData from '../data/partneri.json';
   </section>
 
   <!-- Vez i Štampa -->
-  <section class="craft-section" id="vez">
+  <section class="craft-section" id="vez" style="position: relative;">
+    <div class="tailor-bg-ornament" style="top: 20px; left: 20px; background-image: url('/images/ornamenti/igla.webp');"></div>
     <div class="craft-grid">
       <div class="craft-text">
-        <h2>Industrijski vez i postojana sito štampa</h2>
+        <h2>Industrijski vez i<br />precizna sito štampa</h2>
         <p>Raspolažemo sopstvenim pogonom za precizan kompjuterski vez i dugotrajnu sito štampu. Logotipe, grbove klubova i korporativna obeležja nanosimo uz ujednačen detalj i visoku otpornost na redovno pranje i habanje.</p>
         <a href="/katalog" class="btn-primary">Naručite brendiranje</a>
       </div>
@@ -291,30 +274,49 @@ import partnersData from '../data/partneri.json';
     }
   </style>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script>
+    import { gsap } from "gsap";
+    import { ScrollTrigger } from "gsap/ScrollTrigger";
+
     document.addEventListener('DOMContentLoaded', () => {
-      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger);
+      gsap.registerPlugin(ScrollTrigger);
 
-        document.querySelectorAll('.ornament-path').forEach((path) => {
-          const length = (path as SVGPathElement).getTotalLength?.() || 200;
-          (path as HTMLElement).style.strokeDasharray = `${length}`;
-          (path as HTMLElement).style.strokeDashoffset = `${length}`;
-
-          gsap.to(path, {
-            strokeDashoffset: 0,
-            duration: 2,
+      // GSAP ScrollTrigger animacija za nove dekorativne ornamente
+      gsap.utils.toArray('.tailor-bg-ornament').forEach((el, index) => {
+        gsap.fromTo(el as HTMLElement, 
+          { y: index % 2 === 0 ? 15 : -15, opacity: 0 },
+          {
+            y: 0,
+            opacity: 0.45,
+            duration: 0.6,
             ease: 'power2.out',
             scrollTrigger: {
-              trigger: '.asortiman',
-              start: 'top 80%',
+              trigger: el as HTMLElement,
+              start: 'top 85%',
               toggleActions: 'play none none none'
             }
-          });
-        });
+          }
+        );
+      });
+
+      // GSAP ScrollTrigger za bočnu nit / konac
+      gsap.utils.toArray('.thread-path').forEach((path) => {
+      const svgPath = path as SVGPathElement;
+      const length = svgPath.getTotalLength?.() || 800;
+      (svgPath as HTMLElement).style.strokeDasharray = `${length}`;
+      (svgPath as HTMLElement).style.strokeDashoffset = `${length}`;
+
+      gsap.to(svgPath, {
+      strokeDashoffset: 0,
+      duration: 0.65,
+      ease: 'power2.out',
+      scrollTrigger: {
+      trigger: svgPath,
+      start: 'top 80%',
+      toggleActions: 'play none none none'
       }
+      });
+      });
     });
   </script>
 </Layout>

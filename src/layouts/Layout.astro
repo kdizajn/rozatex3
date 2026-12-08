@@ -261,6 +261,33 @@ const { title = "RozaTex — Više od 20 godina tekstilnog zanata" } = Astro.pro
         const overlay = document.getElementById('overlay');
         const openBtn = document.getElementById('open-inquiry');
         const closeBtn = document.getElementById('close-inquiry');
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const nav = document.querySelector('header nav');
+
+        if (mobileToggle && nav) {
+          mobileToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nav.classList.toggle('mobile-active');
+            mobileToggle.textContent = nav.classList.contains('mobile-active') ? '✕' : '☰';
+          });
+
+          // Close menu on link click
+          nav.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+              nav.classList.remove('mobile-active');
+              mobileToggle.textContent = '☰';
+            });
+          });
+
+          // Close menu on click outside
+          document.addEventListener('click', (e) => {
+            if (nav.classList.contains('mobile-active') && !nav.contains(e.target as Node) && e.target !== mobileToggle) {
+              nav.classList.remove('mobile-active');
+              mobileToggle.textContent = '☰';
+            }
+          });
+        }
+
 
         if (openBtn) openBtn.addEventListener('click', () => {
           modal.classList.add('open');
