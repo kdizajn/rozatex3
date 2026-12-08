@@ -1,16 +1,31 @@
-venv/
-rozatex_originali/
-sortirano/
-3 predloga/
-get-pip.py
-skini_rozatex.sh
-sortiraj.py
-.env
+# Zavisnosti i build fajlovi
 node_modules/
 dist/
 .astro/
-3predloga/
-3predloga/
-logo-saradnici/
-logo-saradnici/
+.wrangler/
+
+# Lokalno okruženje i radni fajlovi alata
+.env
+.env.*
+.crush/
+
+# Arhive, sirovi resursi i stari pomoćni fajlovi
+src.zip
+source-index.html
+rozatex_originali/
+sortirano/
 sortirano_novo/
+logo-saradnici/
+3 predloga/
+3predloga/
+venv/
+get-pip.py
+skini_rozatex.sh
+sortiraj.py
+process_logos.py
+process_logos_advanced.py
+process_logos_pure_pillow.py
+
+# Sistemski fajlovi
+.DS_Store
+Thumbs.db
